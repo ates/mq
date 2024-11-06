@@ -1,0 +1,6 @@
+{application, mq, [
+    {description, "MQ Client"},
+    {vsn, semver},
+    {applications, [kernel, stdlib, emqtt]},
+    {mod, {mq_app, []}}
+]}.

@@ -1,0 +1,19 @@
+{"1.2.0",
+[{<<"cowlib">>,{pkg,<<"cowlib">>,<<"2.12.1">>},1},
+ {<<"emqtt">>,
+  {git,"https://github.com/emqx/emqtt.git",
+       {ref,"cdc1353bd31a2053968efdf5c0440737641ea338"}},
+  0},
+ {<<"getopt">>,{pkg,<<"getopt">>,<<"1.0.2">>},1},
+ {<<"gun">>,
+  {git,"https://github.com/emqx/gun",
+       {ref,"4faea40b9a8ca1eac5288355f8202e0cea379d50"}},
+  1}]}.
+[
+{pkg_hash,[
+ {<<"cowlib">>, <<"A9FA9A625F1D2025FE6B462CB865881329B5CAFF8F1854D1CBC9F9533F00E1E1">>},
+ {<<"getopt">>, <<"33D9B44289FE7AD08627DDFE1D798E30B2DA0033B51DA1B3A2D64E72CD581D02">>}]},
+{pkg_hash_ext,[
+ {<<"cowlib">>, <<"163B73F6367A7341B33C794C4E88E7DBFE6498AC42DCD69EF44C5BC5507C8DB0">>},
+ {<<"getopt">>, <<"A0029AEA4322FB82A61F6876A6D9C66DC9878B6CB61FAA13DF3187384FD4EA26">>}]}
+].
