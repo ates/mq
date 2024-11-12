@@ -46,7 +46,7 @@ init([]) ->
 
 handle_call(_Req, _From, State) -> {reply, ok, State}.
 
-handle_cast({pub, _Topic, _Message}, State) when State#state.is_connected =:= false ->
+handle_cast({pub, _Topic, _Message, _QoS}, State) when State#state.is_connected =:= false ->
     {noreply, State};
 
 handle_cast({pub, Topic, Message, QoS}, State) ->
