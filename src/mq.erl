@@ -6,6 +6,7 @@
 -export([start_link/0]).
 -export([pub/2]).
 -export([pub/3]).
+-export([sub/2]).
 
 %% gen_server callbacks
 -export([init/1]).
@@ -20,7 +21,8 @@
 -record(state, {
     pid                  :: undefined | pid(),
     opts = []            :: proplists:proplist(),
-    is_connected = false :: boolean()
+    is_connected = false :: boolean(),
+    callback = undefined :: undefined | module() | function()
 }).
 
 start_link() ->
@@ -31,6 +33,9 @@ pub(Topic, Message) ->
 
 pub(Topic, Message, QoS) ->
     gen_server:cast(?MODULE, {pub, Topic, Message, QoS}).
+
+sub(Topic, Callback) ->
+    gen_server:cast(?MODULE, {sub, Topic, Callback}).
 
 init([]) ->
     process_flag(trap_exit, true),
@@ -54,12 +59,26 @@ handle_cast({pub, Topic, Message, QoS}, State) ->
         {qos, QoS}
     ],
     emqtt:publish(State#state.pid, Topic, #{}, Message, PubOpts),
-    {noreply, State}.
+    {noreply, State};
+
+handle_cast({sub, Topic, Callback}, State) ->
+    {ok, _Properties, _ReasonCodes} = emqtt:subscribe(State#state.pid, #{}, [{Topic, []}]),
+    {noreply, State#state{callback = Callback}}.
 
 handle_info({'EXIT', _Pid, _Reason}, State) ->
     {noreply, State#state{is_connected = false}, 5000};
 handle_info(timeout, State) ->
     {noreply, State, {continue, connect}};
+
+%{publish,#{dup => false,via => #Port<0.15>,qos => 0,properties => #{},retain => false,topic => <<"bla">>,payload => <<"hello">>,packet_id => undefined,client_pid => <0.271.0>}}
+handle_info({publish, #{topic := Topic, payload := Payload}}, #state{callback = Cb} = State) ->
+    case is_function(Cb) of
+        true -> Cb(Topic, Payload);
+        false ->
+            erlang:apply(Cb, handle_mq_msg, [Topic, Payload])
+    end,
+    {noreply, State};
+
 handle_info(Msg, State) ->
     ?LOG_WARNING("unexpected message: ~p", [Msg]),
     {noreply, State}.
