@@ -72,10 +72,17 @@ handle_info(timeout, State) ->
 
 %{publish,#{dup => false,via => #Port<0.15>,qos => 0,properties => #{},retain => false,topic => <<"bla">>,payload => <<"hello">>,packet_id => undefined,client_pid => <0.271.0>}}
 handle_info({publish, #{topic := Topic, payload := Payload}}, #state{callback = Cb} = State) ->
-    case is_function(Cb) of
-        true -> Cb(Topic, Payload);
-        false ->
-            erlang:apply(Cb, handle_mq_msg, [Topic, Payload])
+    try
+        case is_function(Cb) of
+            true -> Cb(Topic, Payload);
+            false ->
+                erlang:apply(Cb, handle_mq_msg, [Topic, Payload])
+        end
+    catch
+        _:Error:Stack ->
+            ?LOG_ERROR("callback failed, topic: ~s, payload: ~p, error: ~p, stack: ~p", [
+                Topic, Payload, Error, Stack
+            ])
     end,
     {noreply, State};
 
