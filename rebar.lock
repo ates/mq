@@ -1,19 +1,18 @@
 {"1.2.0",
-[{<<"cowlib">>,{pkg,<<"cowlib">>,<<"2.12.1">>},1},
+[{<<"cowlib">>,{pkg,<<"cowlib">>,<<"2.13.0">>},1},
  {<<"emqtt">>,
   {git,"https://github.com/emqx/emqtt.git",
-       {ref,"cdc1353bd31a2053968efdf5c0440737641ea338"}},
+       {ref,"90b37f8375b17eb68950d01672427efb10c9d9cd"}},
   0},
- {<<"getopt">>,{pkg,<<"getopt">>,<<"1.0.2">>},1},
- {<<"gun">>,
-  {git,"https://github.com/emqx/gun",
-       {ref,"4faea40b9a8ca1eac5288355f8202e0cea379d50"}},
-  1}]}.
+ {<<"getopt">>,{pkg,<<"getopt">>,<<"1.0.3">>},1},
+ {<<"gun">>,{pkg,<<"gun">>,<<"2.1.0">>},1}]}.
 [
 {pkg_hash,[
- {<<"cowlib">>, <<"A9FA9A625F1D2025FE6B462CB865881329B5CAFF8F1854D1CBC9F9533F00E1E1">>},
- {<<"getopt">>, <<"33D9B44289FE7AD08627DDFE1D798E30B2DA0033B51DA1B3A2D64E72CD581D02">>}]},
+ {<<"cowlib">>, <<"DB8F7505D8332D98EF50A3EF34B34C1AFDDEC7506E4EE4DD4A3A266285D282CA">>},
+ {<<"getopt">>, <<"4F3320C1F6F26B2BEC0F6C6446B943EB927A1E6428EA279A1C6C534906EE79F1">>},
+ {<<"gun">>, <<"B4E4CBBF3026D21981C447E9E7CA856766046EFF693720BA43114D7F5DE36E87">>}]},
 {pkg_hash_ext,[
- {<<"cowlib">>, <<"163B73F6367A7341B33C794C4E88E7DBFE6498AC42DCD69EF44C5BC5507C8DB0">>},
- {<<"getopt">>, <<"A0029AEA4322FB82A61F6876A6D9C66DC9878B6CB61FAA13DF3187384FD4EA26">>}]}
+ {<<"cowlib">>, <<"E1E1284DC3FC030A64B1AD0D8382AE7E99DA46C3246B815318A4B848873800A4">>},
+ {<<"getopt">>, <<"7E01DE90AC540F21494FF72792B1E3162D399966EBBFC674B4CE52CB8F49324F">>},
+ {<<"gun">>, <<"52FC7FC246BFC3B00E01AEA1C2854C70A366348574AB50C57DFE796D24A0101D">>}]}
 ].
