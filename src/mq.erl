@@ -96,8 +96,7 @@ handle_continue(connect, #state{opts = Opts} = State) ->
         {ok, _Props} ->
             ?LOG_INFO("connection to MQTT is established"),
             {noreply, State#state{pid = Pid, is_connected = true}};
-        {error, Reason} ->
-            ?LOG_ERROR("can't connect to MQTT, reason: ~p~n", [Reason]),
+        {error, _Reason} ->
             {noreply, State, 5000}
     end.
 
