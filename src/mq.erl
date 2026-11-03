@@ -164,8 +164,7 @@ handle_continue(connect, #state{opts = Opts} = State) ->
             Connected = State#state{pid = Pid, is_connected = true},
             lists:foreach(fun({Topic, _}) -> subscribe(Topic, Connected) end, State#state.subs),
             {noreply, flush(Connected)};
-        {error, Reason} ->
-            ?LOG_ERROR("can't connect to MQTT, reason: ~p", [Reason]),
+        {error, _Reason} ->
             unlink(Pid),
             catch emqtt:stop(Pid),
             {noreply, schedule_reconnect(State)}
